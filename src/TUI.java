@@ -79,8 +79,15 @@ public class TUI {
                 r = noArgs(t , "HELP") ? new Result(true, helpText()) : bad("Help مقداری نمیگیرد"); 
                 break;
             case "COMPRESS" : 
-                r = noArgs(t , "COMPRESS") ? new Result(true, "") : bad("COMPRESS مقداری نمیگیرد"); 
+                if(noArgs(t , "COMPRESS")){
+                    Huffman.run(station.getEventLog().getLog(),null);
+                    r = new Result(true, "هافمن پیاده سازی شده");
+                }
+                else{
+                    r = bad("COMPRESS مثداری نمیگیرد");
+                }
                 break;
+
             case "EXIT" :
                 if (noArgs(t , "EXIT")){
                     System.out.println("خدانگهدار");
