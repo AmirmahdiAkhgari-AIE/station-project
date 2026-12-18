@@ -60,5 +60,21 @@ public class LinkedList {
         return head;
     }
 
+    public int clear(){
+        int n= 0;
+        WagonNode cur = head;
+        while (cur != null) {
+            WagonNode nx = cur.next;
+            cur.next = null;
+            cur = nx;
+            n++;
+
+        }
+        head = null ;
+        tail = null;
+        size = 0;
+        return n;
+    }
+
 }
 

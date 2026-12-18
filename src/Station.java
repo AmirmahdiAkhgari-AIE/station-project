@@ -115,4 +115,8 @@ public class Station {
     public Result rejectCommand(String message) {
         return fail(message);
     }
+
+    public int shutdown(){
+        return inputQueue.clear() + stack.clear() + outputQueue.clear();
+    }
 }

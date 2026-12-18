@@ -2,9 +2,11 @@ import java.util.Scanner;
 
 
 public class TUI {
+    private static  final int MAX_LINE = 200;
     private final Station station;
     private  final Scanner in;
     private String lastMessage = "خوش آمدید";
+    private boolean lastOk = true;
 
     public TUI (Station station, Scanner in){
     this.station= station;
@@ -22,7 +24,24 @@ public class TUI {
             String line =in.nextLine().trim();
             if (line.isEmpty()) 
                 continue;
-            running = execute(line);
+            if (line. length() > MAX_LINE){
+                Result r = station.rejectCommand("مقدار ورودی بیشتر از حد مجاز");
+                lastOk = false;
+                lastMessage = "خطا" + r.message;
+                continue;
+
+            }
+            try{
+                running = execute(line);
+
+            }
+            catch (RuntimeException e){
+                Result r = station.rejectCommand("ورودی اشتباه")
+                lastOk = false;
+                lastMessage = "خطا" + r.message;
+
+            }
+            
         }
     }
 
@@ -90,7 +109,8 @@ public class TUI {
 
             case "EXIT" :
                 if (noArgs(t , "EXIT")){
-                    System.out.println("خدانگهدار");
+                    int freed = station.shutdown();
+                    System.out.println(freed + "ترخیص شد");
                     return false;
                 }
                 r= bad("EXIT مقداری نمیگیرد");

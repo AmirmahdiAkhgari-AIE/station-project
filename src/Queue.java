@@ -27,4 +27,8 @@ public class Queue {
     public WagonNode getHead(){
         return list.getHead();
     }
+
+    public int clear(){
+        return list.clear();
+    }
 }

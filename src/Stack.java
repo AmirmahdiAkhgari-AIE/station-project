@@ -67,6 +67,11 @@ public class Stack {
         return list.getHead();
     }
 
+    public int clear(){
+        currentWeight = 0;
+        return list.clear();
+    }
+
 
     
 }
